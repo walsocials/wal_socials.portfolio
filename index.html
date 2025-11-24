@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <title>Wal Joryl Ypil | Social Media Manager Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script><!-- Element SDK (required) -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    /* Base font & smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #E0E0E0 0%, #BDA593 50%, #E0E0E0 100%);
+      background-attachment: fixed;
+      color: #374735; /* palette text */
+    }
+
+    /* Modern gradient overlays */
+    .gradient-overlay {
+      position: relative;
+      overflow: hidden;
+    }
+    .gradient-overlay::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(189, 165, 147, 0.1) 0%, rgba(153, 117, 92, 0.15) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .gradient-overlay > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Animated gradient backgrounds */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .animated-gradient {
+      background: linear-gradient(-45deg, #E0E0E0, #BDA593, #99755C, #E0E0E0);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    /* Smooth section fade-up on scroll */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .fade-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Staggered fade-in for children */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    /* Slide in from left */
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .animate-slide-left {
+      animation: slideInLeft 0.9s ease forwards;
+    }
+
+    /* Slide in from right */
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .animate-slide-right {
+      animation: slideInRight 0.9s ease forwards;
+    }
+
+    /* Scale in animation */
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .animate-scale-in {
+      animation: scaleIn 0.7s ease forwards;
+    }
+
+    /* Hero image subtle float animation */
+    @keyframes floatImage {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    .hero-image-animate {
+      animation: floatImage 6s ease-in-out infinite;
+    }
+
+    /* Card hover with glassmorphism */
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(224, 224, 224, 0.9) 0%, rgba(189, 165, 147, 0.6) 100%);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 35px rgba(153, 117, 92, 0.25), 0 0 20px rgba(153, 117, 92, 0.1);
+      background: linear-gradient(135deg, rgba(224, 224, 224, 0.95) 0%, rgba(189, 165, 147, 0.7) 100%);
+    }
+
+    /* Image zoom on hover */
+    .card-hover img {
+      transition: transform 0.4s ease;
+    }
+    .card-hover:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Icon hover scale with gradient */
+    .icon-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+      background: linear-gradient(135deg, rgba(224, 224, 224, 0.8) 0%, rgba(189, 165, 147, 0.5) 100%);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .icon-hover:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(153, 117, 92, 0.3), 0 0 15px rgba(153, 117, 92, 0.15);
+      background: linear-gradient(135deg, rgba(224, 224, 224, 0.95) 0%, rgba(189, 165, 147, 0.7) 100%);
+    }
+
+    /* Back-to-top button */
+    #back-to-top {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+    #back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Focus style for accessibility */
+    :focus-visible {
+      outline: 3px solid #99755C;
+      outline-offset: 3px;
+    }
+
+    /* Sticky nav shadow transition */
+    .nav-shadow {
+      transition: box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <header id="top" class="fixed top-0 left-0 right-0 z-30 nav-shadow backdrop-blur" style="background: linear-gradient(135deg, rgba(224, 224, 224, 0.95) 0%, rgba(189, 165, 147, 0.85) 100%);">
+   <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between"><a href="#top" class="flex items-center gap-2">
+     <div class="w-8 h-8 rounded-full bg-[#374735] flex items-center justify-center"><span class="text-xs font-semibold text-[#E0E0E0]">WY</span>
+     </div><span class="text-sm font-semibold tracking-wide text-[#374735]" id="nav-name"> Wal Joryl Ypil </span> </a> <button id="nav-toggle" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#99755C] text-[#374735] bg-[#E0E0E0] hover:bg-[#BDA593]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#99755C]" aria-label="Toggle navigation menu" type="button"> <span class="sr-only">Open navigation</span>
+     <div class="w-5 h-[2px] bg-[#374735] relative"><span class="absolute w-5 h-[2px] bg-[#374735] -top-2"></span> <span class="absolute w-5 h-[2px] bg-[#374735] top-2"></span>
+     </div></button>
+    <div id="nav-links" class="hidden md:flex flex-col md:flex-row md:items-center gap-4 md:gap-6 text-sm font-medium text-[#374735]"><a href="#hero" class="hover:text-[#99755C]">Home</a> <a href="#about" class="hover:text-[#99755C]">About</a> <a href="#services" class="hover:text-[#99755C]">Services</a> <a href="#tools" class="hover:text-[#99755C]">Tools</a> <a href="#managed" class="hover:text-[#99755C]">Managed</a> <a href="#contact" class="hover:text-[#99755C]">Contact</a>
+    </div>
+   </nav><!-- Mobile dropdown -->
+   <div id="nav-dropdown" class="md:hidden hidden border-t border-[#BDA593]/40 bg-[#E0E0E0]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-2 text-sm font-medium text-[#374735]"><a href="#hero" class="py-1 hover:text-[#99755C]">Home</a> <a href="#about" class="py-1 hover:text-[#99755C]">About</a> <a href="#services" class="py-1 hover:text-[#99755C]">Services</a> <a href="#tools" class="py-1 hover:text-[#99755C]">Tools</a> <a href="#managed" class="py-1 hover:text-[#99755C]">Managed</a> <a href="#contact" class="py-1 hover:text-[#99755C]">Contact</a>
+    </div>
+   </div>
+  </header>
+  <main class="pt-20 pb-12"><!-- HERO SECTION -->
+   <section id="hero" class="fade-section gradient-overlay">
+    <div class="max-w-6xl mx-auto px-4 py-10 lg:py-16 flex flex-col lg:flex-row items-center gap-10"><!-- Text -->
+     <div class="flex-1">
+      <p class="uppercase tracking-[0.3em] text-xs text-[#99755C] mb-4">Welcome to my portfolio</p>
+      <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#374735] mb-3 leading-tight">Wal Joryl Ypil</h1>
+      <p id="hero-subtitle" class="text-base sm:text-lg text-[#374735]/80 mb-6">Social Media Manager | Graphic Design Enthusiast</p>
+      <p class="text-sm sm:text-base text-[#374735]/80 mb-8 max-w-xl">I help brands create strategic, visually compelling content that connects with their audience, builds trust, and drives real engagement across social platforms.</p>
+      <div class="flex flex-wrap gap-4"><a href="#contact" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-semibold text-[#E0E0E0] transition-all shadow-lg hover:shadow-xl" style="background: linear-gradient(135deg, #374735 0%, #99755C 100%);"> Hire Me </a> <a href="#services" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-semibold border-2 border-[#99755C] text-[#374735] transition-all hover:shadow-lg" style="background: linear-gradient(135deg, rgba(224, 224, 224, 0.9) 0%, rgba(189, 165, 147, 0.6) 100%);"> View My Work </a>
+      </div>
+     </div><!-- Image -->
+     <div class="flex-1 flex justify-center lg:justify-end">
+      <div class="relative w-60 h-80 sm:w-72 sm:h-96 rounded-3xl overflow-hidden shadow-xl hero-image-animate" style="aspect-ratio: 3/4; background: linear-gradient(135deg, #BDA593 0%, #99755C 100%);"><!-- Decorative shapes with gradients -->
+       <div class="absolute -top-6 -left-6 w-20 h-20 rounded-3xl border-4 animate-pulse" style="border-image: linear-gradient(135deg, #374735, #99755C) 1;"></div>
+       <div class="absolute -bottom-6 -right-6 w-24 h-24 rounded-full border-4 animate-pulse" style="border-image: linear-gradient(135deg, #99755C, #BDA593) 1;"></div><!-- Main hero photo --> <img src="wal.jpg" alt="Portrait of Wal Joryl Ypil" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';" class="relative z-10 w-full h-full object-cover">
+      </div>
+     </div>
+    </div>
+   </section><!-- ABOUT SECTION -->
+   <section id="about" class="fade-section gradient-overlay">
+    <div class="max-w-6xl mx-auto px-4 py-10 lg:py-16">
+     <div class="grid md:grid-cols-2 gap-10 md:gap-14 items-center"><!-- Image -->
+      <div class="flex justify-center">
+       <div class="relative w-full max-w-md rounded-3xl bg-[#BDA593] overflow-hidden shadow-lg card-hover" style="aspect-ratio: 3/4;"><img src="wol.jpg" alt="Wal working on content planning" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';" class="w-full h-full object-cover">
+       </div>
+      </div><!-- Text -->
+      <div>
+       <h2 id="about-heading" class="text-2xl sm:text-3xl font-semibold text-[#374735] mb-4">About Me</h2>
+       <p class="text-sm sm:text-base leading-relaxed text-[#374735]/85 mb-4">Hi, I’m Wal Joryl Ypil, a Social Media Manager with 2 years of experience in growing online communities, creating engaging content, and building strong digital identities. I’ve worked across platforms like Facebook, Instagram, and most notably TikTok where I also operate as a TikTok social media account seller, providing fully prepared, optimized, and organically developed accounts for brands, creators, and businesses. This experience has strengthened my understanding of trends, audience behavior, and the strategies needed to build successful pages from scratch.</p>
+       <p class="text-sm sm:text-base leading-relaxed text-[#374735]/85 mb-4">Beyond social media management, I’m passionate about graphic design, which allows me to create visually appealing content that elevates any brand’s message. I enjoy bringing ideas to life through clean layouts, impactful visuals, and creative concepts.</p>
+       <p class="text-sm sm:text-base leading-relaxed text-[#374735]/85 mb-4">I’m dedicated, detail-oriented, and always hungry to learn more about digital trends, content strategies, and visual storytelling. My goal is to continue developing my skills while helping brands and creators grow through effective management, creative design, and smart digital strategy.</p>
+       <div class="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm"><span class="px-3 py-1 rounded-full bg-[#374735] text-[#E0E0E0]"> Social Media Strategy </span> <span class="px-3 py-1 rounded-full border border-[#99755C] text-[#374735] bg-[#E0E0E0]"> Visual Storytelling </span> <span class="px-3 py-1 rounded-full border border-[#99755C] text-[#374735] bg-[#E0E0E0]"> Brand Consistency </span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- SERVICES SECTION -->
+   <section id="services" class="fade-section gradient-overlay">
+    <div class="max-w-6xl mx-auto px-4 py-10 lg:py-16">
+     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+      <div>
+       <h2 id="services-heading" class="text-2xl sm:text-3xl font-semibold text-[#374735] mb-2">Services</h2>
+       <p class="text-sm sm:text-base text-[#374735]/80">Strategic and creative support to help your brand build a strong, engaging online presence.</p>
+      </div>
+      <p class="text-xs sm:text-sm text-[#374735]/70">From planning to publishing, I handle the details so you can focus on your business.</p>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"><!-- Each service card --> <!-- 1 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-5 flex flex-col h-full">
+       <div class="mb-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#374735] flex items-center justify-center text-[#E0E0E0] text-lg" aria-hidden="true">
+         ✨
+        </div>
+        <h3 class="font-semibold text-sm text-[#374735]">Content Creation</h3>
+       </div>
+       <p class="text-xs sm:text-sm text-[#374735]/85">Designing scroll-stopping posts tailored to your brand voice, audience, and goals across platforms.</p>
+      </article><!-- 2 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-5 flex flex-col h-full">
+       <div class="mb-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#374735] flex items-center justify-center text-[#E0E0E0] text-lg" aria-hidden="true">
+         📅
+        </div>
+        <h3 class="font-semibold text-sm text-[#374735]">Scheduling Posts</h3>
+       </div>
+       <p class="text-xs sm:text-sm text-[#374735]/85">Planning and publishing posts at the best times for maximum reach and consistency.</p>
+      </article><!-- 3 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-5 flex flex-col h-full">
+       <div class="mb-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#374735] flex items-center justify-center text-[#E0E0E0] text-lg" aria-hidden="true">
+         📂
+        </div>
+        <h3 class="font-semibold text-sm text-[#374735]">Page / Profile Management</h3>
+       </div>
+       <p class="text-xs sm:text-sm text-[#374735]/85">Keeping your profiles updated, on-brand, and aligned with your overall digital strategy.</p>
+      </article><!-- 4 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-5 flex flex-col h-full">
+       <div class="mb-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#374735] flex items-center justify-center text-[#E0E0E0] text-lg" aria-hidden="true">
+         💬
+        </div>
+        <h3 class="font-semibold text-sm text-[#374735]">Community Engagement</h3>
+       </div>
+       <p class="text-xs sm:text-sm text-[#374735]/85">Responding to comments, messages, and interactions to nurture a loyal, active community.</p>
+      </article><!-- 5 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-5 flex flex-col h-full">
+       <div class="mb-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#374735] flex items-center justify-center text-[#E0E0E0] text-lg" aria-hidden="true">
+         #️⃣
+        </div>
+        <h3 class="font-semibold text-sm text-[#374735]">Hashtag Research</h3>
+       </div>
+       <p class="text-xs sm:text-sm text-[#374735]/85">Finding relevant, high-performing hashtags to expand your visibility and reach the right audience.</p>
+      </article><!-- 6 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-5 flex flex-col h-full">
+       <div class="mb-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#374735] flex items-center justify-center text-[#E0E0E0] text-lg" aria-hidden="true">
+         📊
+        </div>
+        <h3 class="font-semibold text-sm text-[#374735]">Content Calendar Planning</h3>
+       </div>
+       <p class="text-xs sm:text-sm text-[#374735]/85">Mapping out monthly content themes, campaigns, and posting schedules that support your goals.</p>
+      </article><!-- 7 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-5 flex flex-col h-full">
+       <div class="mb-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#374735] flex items-center justify-center text-[#E0E0E0] text-lg" aria-hidden="true">
+         📈
+        </div>
+        <h3 class="font-semibold text-sm text-[#374735]">Basic Analytics Tracking</h3>
+       </div>
+       <p class="text-xs sm:text-sm text-[#374735]/85">Monitoring key metrics and providing simple reports to understand performance and next steps.</p>
+      </article><!-- 8 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-5 flex flex-col h-full">
+       <div class="mb-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#374735] flex items-center justify-center text-[#E0E0E0] text-lg" aria-hidden="true">
+         👀
+        </div>
+        <h3 class="font-semibold text-sm text-[#374735]">Audience Interaction</h3>
+       </div>
+       <p class="text-xs sm:text-sm text-[#374735]/85">Observing how your audience reacts and adjusting content to stay relevant and relatable.</p>
+      </article><!-- 9 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-5 flex flex-col h-full">
+       <div class="mb-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#374735] flex items-center justify-center text-[#E0E0E0] text-lg" aria-hidden="true">
+         🔍
+        </div>
+        <h3 class="font-semibold text-sm text-[#374735]">Trend Monitoring</h3>
+       </div>
+       <p class="text-xs sm:text-sm text-[#374735]/85">Staying on top of platform updates and content trends to keep your brand fresh and timely.</p>
+      </article><!-- 10 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-5 flex flex-col h-full">
+       <div class="mb-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#374735] flex items-center justify-center text-[#E0E0E0] text-lg" aria-hidden="true">
+         🎬
+        </div>
+        <h3 class="font-semibold text-sm text-[#374735]">Simple Video Editing</h3>
+       </div>
+       <p class="text-xs sm:text-sm text-[#374735]/85">Editing short-form videos and clips for Reels, TikToks, and Stories that fit your brand style.</p>
+      </article>
+     </div>
+    </div>
+   </section><!-- TOOLS SECTION -->
+   <section id="tools" class="fade-section gradient-overlay">
+    <div class="max-w-6xl mx-auto px-4 py-10 lg:py-16">
+     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+      <div>
+       <h2 id="tools-heading" class="text-2xl sm:text-3xl font-semibold text-[#374735] mb-2">Tools I Use</h2>
+       <p class="text-sm sm:text-base text-[#374735]/80">A toolkit of platforms that support smooth workflows and consistent, quality content.</p>
+      </div>
+      
+     </div>
+     <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-4"><!-- Each tool item: using img names you provided --> <!-- Canva -->
+      <div class="icon-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-3 flex flex-col items-center"><img src="canva.jpg" alt="Canva" onerror="this.src=''; this.alt='Image failed to load';" class="w-12 h-12 object-contain mb-2"> <span class="text-[11px] text-center text-[#374735]">Canva</span>
+      </div><!-- CapCut -->
+      <div class="icon-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-3 flex flex-col items-center"><img src="capcut.jpg" alt="CapCut" onerror="this.src=''; this.alt='Image failed to load';" class="w-12 h-12 object-contain mb-2"> <span class="text-[11px] text-center text-[#374735]">CapCut</span>
+      </div><!-- Meta Business Suite -->
+      <div class="icon-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-3 flex flex-col items-center"><img src="meta.jpg" alt="Meta Business Suite" onerror="this.src=''; this.alt='Image failed to load';" class="w-12 h-12 object-contain mb-2"> <span class="text-[11px] text-center text-[#374735] text-nowrap">Meta Business</span>
+      </div><!-- TikTok -->
+      <div class="icon-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-3 flex flex-col items-center"><img src="tiktok.jpg" alt="TikTok" onerror="this.src=''; this.alt='Image failed to load';" class="w-12 h-12 object-contain mb-2"> <span class="text-[11px] text-center text-[#374735]">TikTok</span>
+      </div><!-- Instagram -->
+      <div class="icon-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-3 flex flex-col items-center"><img src="instagram.jpg" alt="Instagram" onerror="this.src=''; this.alt='Image failed to load';" class="w-12 h-12 object-contain mb-2"> <span class="text-[11px] text-center text-[#374735]">Instagram</span>
+      </div><!-- Facebook -->
+      <div class="icon-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-3 flex flex-col items-center"><img src="facebook.jpg" alt="Facebook" onerror="this.src=''; this.alt='Image failed to load';" class="w-12 h-12 object-contain mb-2"> <span class="text-[11px] text-center text-[#374735]">Facebook</span>
+      </div><!-- Google Drive -->
+      <div class="icon-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-3 flex flex-col items-center"><img src="google.jpg" alt="Google Drive" onerror="this.src=''; this.alt='Image failed to load';" class="w-12 h-12 object-contain mb-2"> <span class="text-[11px] text-center text-[#374735] text-nowrap">Google Drive</span>
+      </div><!-- Google Sheets -->
+      <div class="icon-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-3 flex flex-col items-center"><img src="sheets.jpg" alt="Google Sheets" onerror="this.src=''; this.alt='Image failed to load';" class="w-12 h-12 object-contain mb-2"> <span class="text-[11px] text-center text-[#374735] text-nowrap">Google Sheets</span>
+      </div><!-- Notion -->
+      <div class="icon-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-3 flex flex-col items-center"><img src="notion.jpg" alt="Notion" onerror="this.src=''; this.alt='Image failed to load';" class="w-12 h-12 object-contain mb-2"> <span class="text-[11px] text-center text-[#374735]">Notion</span>
+      </div><!-- Google Meet -->
+      <div class="icon-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-3 flex flex-col items-center"><img src="googlemeet.jpg" alt="Google Meet" onerror="this.src=''; this.alt='Image failed to load';" class="w-12 h-12 object-contain mb-2"> <span class="text-[11px] text-center text-[#374735] text-nowrap">Google Meet</span>
+      </div><!-- Google Calendar -->
+      <div class="icon-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-3 flex flex-col items-center"><img src="google.png" alt="Google Calendar" onerror="this.src=''; this.alt='Image failed to load';" class="w-12 h-12 object-contain mb-2"> <span class="text-[11px] text-center text-[#374735] text-nowrap">Google Calendar</span>
+      </div><!-- ChatGPT -->
+      <div class="icon-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-3 flex flex-col items-center"><img src="chatgpt.jpg" alt="Google Calendar" onerror="this.src=''; this.alt='Image failed to load';" class="w-12 h-12 object-contain mb-2"> <span class="text-[11px] text-center text-[#374735] text-nowrap">ChatGPT</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- MANAGED ACCOUNTS SECTION -->
+   <section id="managed" class="fade-section gradient-overlay">
+    <div class="max-w-6xl mx-auto px-4 py-10 lg:py-16">
+     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+      <div>
+       <h2 id="managed-heading" class="text-2xl sm:text-3xl font-semibold text-[#374735] mb-2">Social Media Accounts I've Managed</h2>
+       <p class="text-sm sm:text-base text-[#374735]/80">A snapshot of pages and brands I’ve supported with strategy, content, and daily management.</p>
+      </div>
+      
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><!-- Card 1 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-4 flex flex-col h-full">
+       <div class="w-full rounded-xl overflow-hidden mb-4 bg-[#BDA593]/40 flex items-center justify-center" style="aspect-ratio: 9/16;"><img src="1.jpg" alt="Managed account 1" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';" class="w-full h-full object-cover">
+       </div>
+       <h3 class="font-semibold text-sm text-[#374735] mb-1">Brand / Page 1</h3>
+       <p class="text-xs text-[#374735]/80 mb-2">Social media content, posting schedule, and community engagement.</p><span class="text-[11px] text-[#374735]/60 mt-auto"> Focus: Growth &amp; Insights </span>
+      </article><!-- Card 2 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-4 flex flex-col h-full">
+       <div class="w-full rounded-xl overflow-hidden mb-4 bg-[#BDA593]/40 flex items-center justify-center" style="aspect-ratio: 9/16;"><img src="2.jpg" alt="Managed account 2" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';" class="w-full h-full object-cover">
+       </div>
+       <h3 class="font-semibold text-sm text-[#374735] mb-1">Brand / Page 2</h3>
+       <p class="text-xs text-[#374735]/80 mb-2">Social media content, posting schedule, and community engagement.</p><span class="text-[11px] text-[#374735]/60 mt-auto">  Focus: Growth &amp; Insights </span>
+      </article><!-- Card 3 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-4 flex flex-col h-full">
+       <div class="w-full rounded-xl overflow-hidden mb-4 bg-[#BDA593]/40 flex items-center justify-center" style="aspect-ratio: 9/16;"><img src="3.jpg" alt="Managed account 3" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';" class="w-full h-full object-cover">
+       </div>
+       <h3 class="font-semibold text-sm text-[#374735] mb-1">Brand / Page 3</h3>
+       <p class="text-xs text-[#374735]/80 mb-2">Social media content, posting schedule, community engagement, visual design, captions, and consistent posting for brand storytelling.</p><span class="text-[11px] text-[#374735]/60 mt-auto"> Focus: Growth, Community Building &amp; Insights </span>
+      </article><!-- Card 4 -->
+      <article class="card-hover rounded-2xl bg-[#E0E0E0] border border-[#BDA593]/50 p-4 flex flex-col h-full">
+       <div class="w-full rounded-xl overflow-hidden mb-4 bg-[#BDA593]/40 flex items-center justify-center" style="aspect-ratio: 9/16;"><img src="4.jpg" alt="Managed account 4" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';" class="w-full h-full object-cover">
+       </div>
+       <h3 class="font-semibold text-sm text-[#374735] mb-1">Brand / Page 4</h3>
+       <p class="text-xs text-[#374735]/80 mb-2">Daily posting, trend-based content, and active audience interaction.</p><span class="text-[11px] text-[#374735]/60 mt-auto"> Focus: Growth &amp; Insights </span>
+      </article>
+     </div>
+    </div>
+   </section><!-- CONTACT SECTION -->
+   <section id="contact" class="fade-section gradient-overlay">
+    <div class="max-w-6xl mx-auto px-4 py-10 lg:py-16">
+     <div class="grid lg:grid-cols-[1.1fr_minmax(0,0.9fr)] gap-10 lg:gap-14 items-start"><!-- Contact form + details -->
+      <div>
+       <h2 id="contact-heading" class="text-2xl sm:text-3xl font-semibold text-[#374735] mb-2">Let's Work Together</h2>
+       <p class="text-sm sm:text-base text-[#374735]/80 mb-6">Whether you need help managing your social media or bringing your visual ideas to life, I’d love to hear from you.</p>
+       <div class="mb-6 space-y-2 text-sm sm:text-base text-[#374735]/85">
+        <p><span class="font-semibold">Phone:</span> <a href="tel:09929144817" class="hover:text-[#99755C]"> 09929144817 </a></p>
+        <p><span class="font-semibold">Email:</span> <a href="mailto:waljoryly@gmail.com" class="hover:text-[#99755C]"> waljoryly@gmail.com </a></p>
+       </div>
+       <form id="contact-form" class="space-y-4 max-w-md">
+        <div><label for="name" class="block text-xs font-semibold uppercase tracking-wide text-[#374735]/80 mb-1.5"> Name </label> <input id="name" name="name" type="text" required class="w-full rounded-xl border border-[#BDA593] bg-[#E0E0E0] px-3 py-2 text-sm text-[#374735] focus:outline-none focus:ring-2 focus:ring-[#99755C]" placeholder="Your name">
+        </div>
+        <div><label for="email" class="block text-xs font-semibold uppercase tracking-wide text-[#374735]/80 mb-1.5"> Email </label> <input id="email" name="email" type="email" required class="w-full rounded-xl border border-[#BDA593] bg-[#E0E0E0] px-3 py-2 text-sm text-[#374735] focus:outline-none focus:ring-2 focus:ring-[#99755C]" placeholder="you@example.com">
+        </div>
+        <div><label for="message" class="block text-xs font-semibold uppercase tracking-wide text-[#374735]/80 mb-1.5"> Message </label> <textarea id="message" name="message" rows="4" required class="w-full rounded-xl border border-[#BDA593] bg-[#E0E0E0] px-3 py-2 text-sm text-[#374735] focus:outline-none focus:ring-2 focus:ring-[#99755C] resize-none" placeholder="Tell me about your project or what you need help with."></textarea>
+        </div>
+        <div class="flex items-center justify-between gap-3"><button type="submit" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-semibold text-[#E0E0E0] transition-all shadow-lg hover:shadow-xl" style="background: linear-gradient(135deg, #374735 0%, #99755C 100%);"> Send Message </button>
+         <p id="form-status" class="text-xs text-[#374735]/75"></p>
+        </div>
+       </form>
+      </div><!-- Image / visual -->
+      <div class="relative flex flex-col items-center">
+       <div class="rounded-3xl bg-[#BDA593] overflow-hidden shadow-xl mb-4 card-hover w-full max-w-sm" style="aspect-ratio: 3/4;"><img src="wel.jpg" alt="Wal collaborating and brainstorming" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';" class="w-full h-full object-cover">
+       </div>
+       <div class="rounded-2xl border border-dashed border-[#99755C] p-3 text-xs sm:text-sm text-[#374735]/85 bg-[#E0E0E0]/90 w-full max-w-sm">
+        <p class="font-semibold mb-1">Available for:</p>
+        <ul class="list-disc list-inside space-y-0.5">
+         <li>Ongoing social media management</li>
+         <li>Short-term campaigns and launches</li>
+         <li>Graphic content packages and templates</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main><!-- BACK TO TOP BUTTON --> <button id="back-to-top" type="button" aria-label="Back to top" class="fixed right-4 bottom-6 z-40 w-10 h-10 rounded-full text-[#E0E0E0] flex items-center justify-center shadow-lg hover:shadow-xl transition-all" style="background: linear-gradient(135deg, #374735 0%, #99755C 100%);"> ↑ </button>
+  <footer class="border-t border-[#BDA593]/50 mt-4">
+   <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-[#374735]/80">
+    <p>© <span id="year"></span> Wal Joryl Ypil. All rights reserved.</p>
+    <p>Social Media Management · Graphic Design Enthusiast</p>
+   </div>
+  </footer>
+  <script>
+    // ------- Basic UI Interactions (no persistence) -------
+
+    // Sticky nav shadow on scroll & back-to-top visibility
+    const header = document.querySelector('header');
+    const backToTop = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY || document.documentElement.scrollTop;
+      if (scrolled > 10) {
+        header.classList.add('shadow-md', 'bg-[#E0E0E0]');
+      } else {
+        header.classList.remove('shadow-md');
+      }
+
+      if (scrolled > 200) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+
+    // Back to top button
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const navDropdown = document.getElementById('nav-dropdown');
+
+    navToggle.addEventListener('click', () => {
+      const isHidden = navDropdown.classList.contains('hidden');
+      if (isHidden) {
+        navDropdown.classList.remove('hidden');
+      } else {
+        navDropdown.classList.add('hidden');
+      }
+    });
+
+    // Close mobile menu when clicking a link
+    navDropdown.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navDropdown.classList.add('hidden');
+      });
+    });
+
+    // Intersection Observer for fade-in sections with staggered children
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            
+            // Stagger animations for cards and items within the section
+            const cards = entry.target.querySelectorAll('.card-hover, .icon-hover, article');
+            cards.forEach((card, index) => {
+              setTimeout(() => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.classList.add('animate-fade-in');
+                card.style.animationDelay = `${index * 0.1}s`;
+              }, 50);
+            });
+
+            // Animate images with slide effects
+            const images = entry.target.querySelectorAll('img');
+            images.forEach((img, index) => {
+              if (index % 2 === 0) {
+                img.classList.add('animate-slide-left');
+              } else {
+                img.classList.add('animate-slide-right');
+              }
+              img.style.animationDelay = `${index * 0.15}s`;
+            });
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.fade-section').forEach(section => {
+      observer.observe(section);
+    });
+
+    // Contact form (demo only – no backend)
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formStatus.textContent = 'Thank you for your message! (Demo only – not sent).';
+      contactForm.reset();
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ------- Element SDK Config & Edit Panel Integration -------
+    (function initElementSdk() {
+      if (!window.elementSdk) {
+        return;
+      }
+
+      const defaultConfig = {
+        hero_title: "Wal Joryl Ypil",
+        hero_subtitle: "Social Media Manager | Graphic Design Enthusiast",
+        about_heading: "About Me",
+        services_heading: "Services",
+        tools_heading: "Tools I Use",
+        managed_heading: "Social Media Accounts I've Managed",
+        contact_heading: "Let's Work Together"
+      };
+
+      function applyConfigToUI(config) {
+        const heroTitleEl = document.getElementById('hero-title');
+        const heroSubtitleEl = document.getElementById('hero-subtitle');
+        const aboutHeadingEl = document.getElementById('about-heading');
+        const servicesHeadingEl = document.getElementById('services-heading');
+        const toolsHeadingEl = document.getElementById('tools-heading');
+        const managedHeadingEl = document.getElementById('managed-heading');
+        const contactHeadingEl = document.getElementById('contact-heading');
+        const navNameEl = document.getElementById('nav-name');
+
+        if (heroTitleEl) {
+          heroTitleEl.textContent = config.hero_title || defaultConfig.hero_title;
+        }
+        if (navNameEl) {
+          navNameEl.textContent = config.hero_title || defaultConfig.hero_title;
+        }
+        if (heroSubtitleEl) {
+          heroSubtitleEl.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+        }
+        if (aboutHeadingEl) {
+          aboutHeadingEl.textContent = config.about_heading || defaultConfig.about_heading;
+        }
+        if (servicesHeadingEl) {
+          servicesHeadingEl.textContent = config.services_heading || defaultConfig.services_heading;
+        }
+        if (toolsHeadingEl) {
+          toolsHeadingEl.textContent = config.tools_heading || defaultConfig.tools_heading;
+        }
+        if (managedHeadingEl) {
+          managedHeadingEl.textContent = config.managed_heading || defaultConfig.managed_heading;
+        }
+        if (contactHeadingEl) {
+          contactHeadingEl.textContent = config.contact_heading || defaultConfig.contact_heading;
+        }
+
+        // Apply palette consistently (5 colors):
+        // 1) background_color, 2) surface_color, 3) text_color, 4) primary_action_color, 5) secondary_action_color
+        const palette = {
+          background_color: "#E0E0E0",
+          surface_color: "#BDA593",
+          text_color: "#374735",
+          primary_action_color: "#374735",
+          secondary_action_color: "#99755C"
+        };
+
+        // Background on body
+        document.body.style.backgroundColor = palette.background_color;
+        document.body.style.color = palette.text_color;
+
+        // Buttons & accents
+        document.querySelectorAll('a, button').forEach(el => {
+          if (el.matches('[href="#contact"], #contact-form button, #back-to-top')) {
+            el.style.backgroundColor = palette.primary_action_color;
+            el.style.color = palette.background_color;
+          }
+        });
+
+        // Titles
+        document.querySelectorAll('h1, h2, h3').forEach(el => {
+          el.style.color = palette.text_color;
+        });
+
+        // Cards / surfaces: just ensure borders use deep beige
+        document.querySelectorAll('.card-hover, .icon-hover').forEach(el => {
+          el.style.borderColor = palette.secondary_action_color;
+        });
+      }
+
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          applyConfigToUI(config);
+        },
+        mapToCapabilities: (config) => {
+          // Recolorables: using the 5 requested palette colors, applied as described above
+          const recolorables = [
+            {
+              get: () => "#E0E0E0",
+              set: () => {}
+            },
+            {
+              get: () => "#BDA593",
+              set: () => {}
+            },
+            {
+              get: () => "#374735",
+              set: () => {}
+            },
+            {
+              get: () => "#374735",
+              set: () => {}
+            },
+            {
+              get: () => "#99755C",
+              set: () => {}
+            }
+          ];
+
+          return {
+            recolorables,
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          };
+        },
+        mapToEditPanelValues: (config) => {
+          const c = Object.assign({}, defaultConfig, config);
+          return new Map([
+            ["hero_title", c.hero_title],
+            ["hero_subtitle", c.hero_subtitle],
+            ["about_heading", c.about_heading],
+            ["services_heading", c.services_heading],
+            ["tools_heading", c.tools_heading],
+            ["managed_heading", c.managed_heading],
+            ["contact_heading", c.contact_heading]
+          ]);
+        }
+      });
+
+      // Initial render with default or existing config
+      applyConfigToUI(window.elementSdk.config || defaultConfig);
+    })();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a328f4de0e8b9f3',t:'MTc2MzkyMDc2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
